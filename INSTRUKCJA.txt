@@ -1,0 +1,79 @@
+MATEO STUDIO CHAIN  v1.0
+Wtyczka VST3 (Windows 64-bit): cały łańcuch miksu i masteringu w jednym oknie
+=============================================================================
+
+1. BUDOWANIE NA GITHUBIE
+------------------------
+1) Załóż nowe repozytorium na GitHubie, np. "MateoStudioChain".
+2) Wgraj CAŁĄ zawartość tej paczki razem z ukrytym folderem ".github".
+   Plik .github/workflows/build-windows.yml uruchamia budowanie.
+   Jeśli po wgraniu w zakładce "Actions" nie ma żadnego zadania, utwórz go ręcznie:
+   Add file -> Create new file -> nazwa: .github/workflows/build-windows.yml
+   i wklej zawartość tego pliku z paczki.
+3) Zakładka "Actions": budowanie trwa ok. 10-15 minut.
+4) Po zielonym znaczku otwórz wykonane zadanie i na dole, w "Artifacts", pobierz
+   "Mateo-Studio-Chain-VST3-Win64".
+5) Rozpakuj i skopiuj folder "Mateo Studio Chain.vst3" do:
+      C:\Program Files\Common Files\VST3\
+6) W DAW przeskanuj wtyczki. Wtyczka jest w kategorii Fx / Mastering.
+
+Wtyczka ma wbudowane biblioteki, więc nie trzeba instalować żadnego Visual C++ Redistributable.
+
+2. UKŁAD OKNA
+-------------
+- Po lewej ŁAŃCUCH SYGNAŁU: 9 modułów w kolejności przetwarzania.
+  Kliknięcie modułu otwiera jego panel na środku, a okrągły przycisk go włącza i wyłącza
+  (bez trzasków).
+  Kolejność: HEAT -> SHAPE -> GLUE -> MULTI-6 -> MOTION -> ECHO -> SPACE -> IMAGE -> FINISH
+- Na dole po lewej: INPUT i OUTPUT, czyli gain na wejściu i wyjściu.
+- Na środku: panel wybranego modułu, a pod nim analizator widma (CURVE / BARS).
+- Po prawej: pomiar LOUDNESS (EBU R128) oraz mierniki IN / OUT.
+- Na górze: porównanie A / B, presety całego łańcucha, ZAPISZ, WIDOK (75-150%) i RESET ALL.
+
+3. MODUŁY
+---------
+HEAT     saturacja z oversamplingiem 2x: TUBE / TAPE / SOLID / DIODE,
+         DRIVE, TILT, WEIGHT, OVERTONES, MIX, charakter DARK / WARM / BRIGHT.
+         LEVEL MATCH wyrównuje głośność, więc słychać barwę, a nie tylko "głośniej".
+SHAPE    5-pasmowy EQ (LOW SHELF / BELL / HIGH SHELF), filtry HPF i LPF (12 lub 24 dB/okt.),
+         AIR i SUB. Dwa widoki:
+         GRAPH: przeciągasz punkty, kółkiem myszy zmieniasz Q, a dwuklik zeruje wzmocnienie
+         KNOBS: wszystkie pasma na gałkach
+GLUE     kompresor w stylu opto z wydłużającym się release, MIX do kompresji równoległej
+         i trybem BRICK (twardy limiter). Pokazuje historię redukcji i charakterystykę.
+MULTI-6  6 pasm dynamiki (LOW .. AIR). Zwrotnice ustawiasz, przeciągając pionowe linie.
+         Każde pasmo ma THR, RATIO, ATT, REL, GAIN i SOLO.
+MOTION   CHORUS / FLANGER / PHASER z ustawieniami RATE, DEPTH, FEEDBACK i MIX.
+ECHO     delay z synchronizacją do tempa DAW (1/1 .. 1/32, z kropką i triolą) lub w ms.
+         Ma też PING-PONG, LOW CUT, HIGH CUT, TONE, DRIVE, WOW (efekt taśmy), L/R OFFSET,
+         WIDTH i DUCKING: echo cichnie, gdy wokal śpiewa.
+SPACE    pogłos ROOM / HALL / CATHEDRAL / PLATE z DECAY do 10 s, PRE-DELAY, DAMP, EARLY,
+         LOW CUT i MIX. FREEZE zamraża pogłos w nieskończoną plamę.
+IMAGE    WIDTH, MONO BASS (bas w mono poniżej wybranej częstotliwości), 3 pasma z własną
+         szerokością i panoramą, goniometr i miernik korelacji.
+FINISH   limiter true-peak z look-ahead: DRIVE, CEILING i RELEASE. Lampka CLIP, cel głośności
+         (Spotify, YouTube, Apple Music, Pop, Klub, Radio/TV, Podcast).
+         DOPASUJ DO CELU: odtwórz utwór, kliknij, a wtyczka sama ustawi DRIVE pod wybrany cel.
+
+4. PRESETY
+----------
+- Każdy moduł ma własne presety fabryczne (strzałki < > i lista w nagłówku modułu)
+  oraz przycisk RESET, który przywraca ustawienia fabryczne tylko tego modułu.
+- Presety całego łańcucha są w górnym pasku (PRESET):
+  Czysty start, Wokal - polerka, Mix bus, Master streaming, Master klub.
+- Własne presety: ustaw wszystko, kliknij ZAPISZ i wpisz nazwę.
+  Zapisany preset pojawia się na liście w sekcji "MOJE PRESETY".
+  Pliki leżą w: Dokumenty\Mateo Studio Chain\Presets\  (*.mateopreset).
+  Żeby usunąć preset, usuń jego plik z tego folderu.
+- A / B: przełączasz między dwoma ustawieniami. B startuje jako kopia A.
+
+5. WSKAZÓWKI
+------------
+- Dwuklik na gałce przywraca jej wartość domyślną.
+- Gałka świeci na czerwono, gdy jej ustawienie różni się od domyślnego.
+- RESET obok LOUDNESS zeruje pomiar głośności.
+- Opóźnienie wtyczki wynosi ok. 1,6 ms (look-ahead limitera). DAW kompensuje je automatycznie.
+- Domyślnie wtyczka nic nie zmienia w dźwięku. Moduły dynamiki i efektów są wyłączone,
+  dopóki ich nie włączysz.
+
+Czcionka Inter: SIL Open Font License 1.1 (Resources/Inter-OFL.txt).

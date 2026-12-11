@@ -1,0 +1,31 @@
+name: Build Mateo Studio Chain (Windows VST3 x64)
+
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configure (CMake, x64)
+        run: cmake -S . -B build -A x64 -DCMAKE_BUILD_TYPE=Release
+
+      - name: Build VST3 (Release)
+        run: cmake --build build --config Release --target MateoStudioChain_VST3 --parallel
+
+      - name: Collect plugin
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force -Path out | Out-Null
+          Copy-Item -Recurse "build/MateoStudioChain_artefacts/Release/VST3/Mateo Studio Chain.vst3" out/
+          Copy-Item INSTRUKCJA.txt out/
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: Mateo-Studio-Chain-VST3-Win64
+          path: out/
